@@ -13,7 +13,9 @@ export class PeticionService {
 
   // urlHost:string="http://3.139.54.226:3000"
 
-  urlHost:string="https://odontohm.onrender.com"
+  // urlHost:string="https://odontohm.onrender.com"
+
+  urlHost:string="/api"
 
   Post(url:string,data:{}){
 
