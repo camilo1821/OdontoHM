@@ -11,7 +11,9 @@ export class PeticionService {
 
   constructor(private http: HttpClient) { }
 
-  urlHost:string="http://3.139.54.226:3000"
+  // urlHost:string="http://3.139.54.226:3000"
+
+  urlHost:string="https://odontohm.onrender.com"
 
   Post(url:string,data:{}){
 

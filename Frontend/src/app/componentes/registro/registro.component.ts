@@ -62,7 +62,10 @@ export class RegistroComponent implements OnInit {
             icon: "success",
             title: "Que Bien!",
             text: res.mensaje,
-          }).then(() => {window.location.href = "http://localhost:4200/login"
+
+          // }).then(() => {window.location.href = "http://localhost:4200/login"
+
+          }).then(() => {window.location.href = "/login"
         });
       }
       else{

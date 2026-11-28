@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms'; // Importa ReactiveFormsModule
 
 import { StoreModule } from '@ngrx/store';
-import { citasReducer } from './store/citas.reducer';
+import { citasReducer } from '../store/citas.reducer';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -36,7 +36,7 @@ import { MisCitasComponent } from './componentes/mis-citas/mis-citas.component';
 
 import { EffectsModule } from '@ngrx/effects';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
-import { CitasEffects } from './store/citas.effects';
+import { CitasEffects } from '../store/citas.effects';
 
 @NgModule({
   declarations: [
