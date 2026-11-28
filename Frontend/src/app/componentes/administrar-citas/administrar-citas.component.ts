@@ -212,7 +212,10 @@ export class AdministrarCitasComponent implements OnInit{
     this.peticion.Post(post.Host+post.path, post.payload).then(
       (res:any) => {
         console.log(res)
-        if(res.data != undefined){
+        
+        //if(res.data != undefined){
+
+        if(res.data != undefined && res.data.length > 0){
           this.ciudad=res.data[0].id_ciudad
           this.departamento=res.data[0].id_depto
           console.log("this.departamento ",this.departamento)
