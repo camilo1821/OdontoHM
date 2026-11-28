@@ -3,7 +3,6 @@ var citasController = {}
 
 citasController.save = function(req,res){
 
-
     var post = {
         id_ciudad:req.body.id_ciudad,
         id_depto:req.body.id_depto,
@@ -11,9 +10,7 @@ citasController.save = function(req,res){
         id_tratamiento:req.body.id_tratamiento,
         fechayhora:req.body.fechayhora,
         estado:0,
-
     };
-
 
     const camposObligatorios = ["id_ciudad", "id_depto", "id_usuarioCliente", "id_tratamiento", "fechayhora"];
 
@@ -29,20 +26,16 @@ citasController.save = function(req,res){
         }
 
     })
-
-
-
-
 }
 
 citasController.buscarCitasUsuario = function(req,res){
 
-    if(post.id_usuarioCliente == undefined || post.id_usuarioCliente == null || post.id_usuarioCliente == ""){
-        return res.json({state:false, mensaje:"el identificador es obligatorio", campo:"id_usuarioCliente"})
-    }
-
     var post = {
         id_usuarioCliente: req.body.id_usuarioCliente
+    }
+
+    if(post.id_usuarioCliente == undefined || post.id_usuarioCliente == null || post.id_usuarioCliente == ""){
+        return res.json({state:false, mensaje:"el identificador es obligatorio", campo:"id_usuarioCliente"})
     }
 
     citasModel.buscarCitasCliente(post,function(respuesta){
@@ -51,13 +44,11 @@ citasController.buscarCitasUsuario = function(req,res){
 
 }
 
-
 citasController.list = function(req,res){
     citasModel.list(null, function(respuesta){
         res.json(respuesta)
     })
 }
-
 
 citasController.listId = function(req,res){
 
@@ -82,7 +73,6 @@ citasController.listId = function(req,res){
 
 }
 
-
 citasController.listCompleto = function(req,res){
 
     var post = {
@@ -96,9 +86,7 @@ citasController.listCompleto = function(req,res){
     citasModel.listCompleto(post,function(respuesta){
         res.json(respuesta)
     })
-
 }
-
 
 citasController.listUsuario = function(req,res){
 
@@ -115,7 +103,6 @@ citasController.listUsuario = function(req,res){
     })
 
 }
-
 
 citasController.update = function(req,res){
 
@@ -154,7 +141,7 @@ citasController.delete = function(req,res){
 
     citasModel.listId(post, function(resultado){
             
-        if(resultado.posicion != -1){
+        if(resultado.data && resultado.data.length > 0){
 
 
             citasModel.delete(post, function(respuesta){
@@ -164,21 +151,12 @@ citasController.delete = function(req,res){
                     res.json({state:false,mensaje:"Error al eliminar la cita"});
                 }
             })
-            
         }else {
             res.json({ state:false,mensaje: 'El _id de la cita no es válido' });
             return false;
         }
-
-        console.log(respuesta)
-        
-        
-    });
-
-
-    
+    });    
 }
-
 
 validarObligatorios = function(camposObligatorios,post,res){
     for (let campo of camposObligatorios) {
@@ -189,9 +167,5 @@ validarObligatorios = function(camposObligatorios,post,res){
     }
     return true;
 }
-
-
-    
-
 
 module.exports.citasController = citasController;
