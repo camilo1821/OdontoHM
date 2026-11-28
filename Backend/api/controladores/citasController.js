@@ -68,8 +68,12 @@ citasController.listId = function(req,res){
 
     }
 
-    if(post._id == undefined || post._id == null || post.id == ""){
-        res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id"})
+    //if(post._id == undefined || post._id == null || post.id == ""){
+    //    res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id"})
+    //}
+
+    if(post._id == undefined || post._id == null || post._id == ""){
+        return res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id"})
     }
 
     citasModel.listId(post,function(respuesta){
