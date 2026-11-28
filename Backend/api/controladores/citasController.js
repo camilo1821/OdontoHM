@@ -38,7 +38,7 @@ citasController.save = function(req,res){
 citasController.buscarCitasUsuario = function(req,res){
 
     if(post.id_usuarioCliente == undefined || post.id_usuarioCliente == null || post.id_usuarioCliente == ""){
-        res.json({state:false, mensaje:"el identificador es obligatorio", campo:"id_usuarioCliente"})
+        return res.json({state:false, mensaje:"el identificador es obligatorio", campo:"id_usuarioCliente"})
     }
 
     var post = {
@@ -90,7 +90,7 @@ citasController.listCompleto = function(req,res){
     }
 
     if(post._id == undefined || post._id == null || post._id == ""){
-        res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id"})
+        return res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id"})
     }
 
     citasModel.listCompleto(post,function(respuesta){
@@ -107,7 +107,7 @@ citasController.listUsuario = function(req,res){
     }
 
     if(post._id_usuario == undefined || post._id_usuario == null || post._id_usuario == ""){
-        res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id_usuario"})
+        return res.json({state:false, mensaje:"el identificador es obligatorio", campo:"_id_usuario"})
     }
 
     citasModel.listUsuario(post,function(respuesta){
