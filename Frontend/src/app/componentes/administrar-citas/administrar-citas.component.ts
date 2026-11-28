@@ -203,7 +203,7 @@ export class AdministrarCitasComponent implements OnInit{
     this.Idseleccionado=id
     let post = {
       Host:this.peticion.urlHost,
-      path:"/citas/listId",
+      path:"/citas/listCompleto",
       payload:{
         _id:id
       }
