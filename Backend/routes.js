@@ -85,7 +85,7 @@ app.get('/citas/listUsuario', async (req,res) => {
     citasController.listUsuario(req,res);
 });
 
-app.get('/citas/listCompleto', async (req,res) => {
+app.post('/citas/listCompleto', async (req,res) => {
     citasController.listCompleto(req,res);
 });
 
