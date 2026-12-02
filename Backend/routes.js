@@ -61,7 +61,7 @@ app.get('/usuarios/activar/:correo/:codigoact', async (req,res) => {
 });
 
 app.post('/usuarios/state', async (req,res) => {
-    res.json(req.session)
+    usuariosController.state(req,res)
 });
 
 app.post("/usuarios/logout", async (request, response) => {

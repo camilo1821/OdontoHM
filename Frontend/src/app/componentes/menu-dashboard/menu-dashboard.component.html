@@ -2,9 +2,7 @@
     <div id="Mi-Menu">
       <div id="Datos-Usuario">
 
-          <div *ngIf="rol=='1'"><img src="../../../assets/images/AvatarAdmin.png"></div>
-          <div *ngIf="rol=='2'"><img src="../../../assets/images/AvatarUsuario.png"></div>
-          <div *ngIf="rol=='3'"><img src="../../../assets/images/Avatar.png"></div>
+          <div><img [src]="getAvatarUrl()" alt="Foto del usuario"></div>
         <div class="lblnombre">{{nombre}}</div>
         <div class="lblrol">
           <div *ngIf="rol=='1'">Super Administrador</div>

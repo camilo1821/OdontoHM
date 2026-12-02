@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { PeticionService } from 'src/app/servicios/peticion.service';
 
@@ -10,17 +10,27 @@ declare var Swal:any
   styleUrls: ['./menu-dashboard.component.css']
 })
 
-export class MenuDashboardComponent implements OnInit{
+export class MenuDashboardComponent implements OnInit, OnDestroy{
 
   constructor (private peticion:PeticionService, private router:Router){}
 
   ngOnInit(): void {
     this.cargarestado()
+    window.addEventListener('avatarUpdated', this.actualizarAvatar)
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('avatarUpdated', this.actualizarAvatar)
   }
 
   nombre:String = ""
   rol:String = ""
   _id:string = ""
+  imagen:string = ""
+
+  private actualizarAvatar = (event: Event) => {
+    this.imagen=(event as CustomEvent).detail
+  }
 
   cargarestado(){
     var post={
@@ -38,7 +48,15 @@ export class MenuDashboardComponent implements OnInit{
       this.nombre=res.nombre
       this.rol=res.rol
       this._id =res._id
+      this.imagen=res.imagen || ""
     })
+  }
+
+  getAvatarUrl(): string {
+    if(this.imagen) return this.imagen
+    if(this.rol=='1') return '../../../assets/images/AvatarAdmin.png'
+    if(this.rol=='2') return '../../../assets/images/AvatarUsuario.png'
+    return '../../../assets/images/Avatar.png'
   }
 
   CerrarSession(){

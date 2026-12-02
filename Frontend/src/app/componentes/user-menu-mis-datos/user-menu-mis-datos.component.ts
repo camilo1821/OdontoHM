@@ -14,7 +14,6 @@ declare var Swal:any
   export class UserMenuMisDatosComponent implements OnInit{
 
     ngOnInit(): void {
-      this.CargarDatos()
       this.cargarestado()
     }
 
@@ -52,6 +51,8 @@ declare var Swal:any
         //this.nombre=res.nombre
         this.rol=res.rol
         this._id =res._id
+        this.imagen=res.imagen || ""
+        this.CargarDatos()
       })
     }
 
@@ -75,6 +76,7 @@ declare var Swal:any
             this.correo=respuesta.data[0].correo
             this.telefono=respuesta.data[0].telefono
             this.rol=respuesta.data[0].rol
+            this.imagen=respuesta.data[0].imagen || ""
           }
 
         }
@@ -208,7 +210,10 @@ declare var Swal:any
     }
 
     Upload(){
-
+      if(!this.selectFile || !this.selectFile.name){
+        Swal.fire({icon:"error",title:"Ouch!",text:"Selecciona una imagen"})
+        return
+      }
       const formData = new FormData
       formData.append("image", this.selectFile, this.selectFile.name)
 
@@ -216,10 +221,17 @@ declare var Swal:any
         host:this.peticion.urlHost,
         path:"/upload"
       }
-      this.http.post(post.host + post.path, formData).subscribe((respuesta)=> {
-        console.log(respuesta)
-      }, (error)=>{
-        console.log(error)
+      this.http.post(post.host + post.path, formData).subscribe((respuesta:any)=> {
+        if(respuesta.state){
+          this.imagen=respuesta.imagen
+          this.selectFile={name:""}
+          window.dispatchEvent(new CustomEvent('avatarUpdated',{detail:respuesta.imagen}))
+          Swal.fire({icon:"success",title:"Foto actualizada",text:respuesta.mensaje})
+        }else{
+          Swal.fire({icon:"error",title:"Ouch!",text:respuesta.mensaje})
+        }
+      }, ()=>{
+        Swal.fire({icon:"error",title:"Ouch!",text:"No fue posible cargar la imagen"})
       })
 
 

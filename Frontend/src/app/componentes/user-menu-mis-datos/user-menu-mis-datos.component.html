@@ -89,7 +89,10 @@
           <label for="inputAddress">Telefono:</label>
           <input  name="telefono" type="text" class="form-control" id="telefono"[(ngModel)]="telefono" >
         </div>
-        <input type="file" (change)="avatarSeleccionado($event)">
+        <div class="form-group">
+          <img *ngIf="imagen" [src]="imagen" alt="Foto actual" style="width:150px;height:150px;border-radius:50%;object-fit:cover;">
+        </div>
+        <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" (change)="avatarSeleccionado($event)">
         <button type="submit" class="btn btn-success"(click)="Upload()" *ngIf="selectFile.name != '' ">Cambiar Avatar</button>
 
 

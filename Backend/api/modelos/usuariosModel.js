@@ -90,7 +90,7 @@ console.log(post)
 
 usuariosModel.login = function(post, callback) { 
 
-    myModel.find({usuario:post.usuario,clave:post.clave},{ nombre:1, rol:1, estado:1 }).then(
+    myModel.find({usuario:post.usuario,clave:post.clave},{ nombre:1, rol:1, estado:1, imagen:1, correo:1 }).then(
         (respuesta) => {
         console.log("find: ",respuesta)
         return callback({state: true,data: respuesta});

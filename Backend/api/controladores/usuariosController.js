@@ -163,6 +163,31 @@ usuariosController.listId = function(req,res){
 
 }
 
+usuariosController.state = function(req,res){
+    var post = {
+        _id:req.session._id
+    }
+
+    if(!post._id){
+        return res.json({})
+    }
+
+    usuariosModel.listId(post,function(respuesta){
+        if(!respuesta.state || !respuesta.data || respuesta.data.length == 0){
+            return res.json({})
+        }
+
+        var usuario = respuesta.data[0]
+        res.json({
+            _id:usuario._id,
+            nombre:usuario.nombre,
+            correo:usuario.correo,
+            rol:usuario.rol,
+            imagen:usuario.imagen || ""
+        })
+    })
+}
+
 usuariosController.listClientes = function(req,res){
 
 
